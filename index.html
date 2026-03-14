@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ISO/IEC 42001 Exam Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main>
+      <header class="hero">
+        <div class="hero-badge">PECB Exam Prep</div>
+        <h1>ISO/IEC 42001<span class="hero-year">:2023</span></h1>
+        <p class="hero-subtitle">AI Management System — Lead Auditor Exam Simulator</p>
+        <p class="small">
+          Study mode gives explanations after each answer. Mock exam mode hides explanations until the end and uses a timer based on the real exam pace.
+        </p>
+      </header>
+
+      <div class="layout">
+        <section class="panel sidebar-panel">
+          <h2>Session setup</h2>
+          <div id="topic-list" class="topic-list"></div>
+
+          <div class="divider"></div>
+
+          <div class="inline-options">
+            <label class="mode-label"><input id="mode-study" type="radio" name="mode" value="study" checked> <span>Study</span></label>
+            <label class="mode-label"><input id="mode-exam" type="radio" name="mode" value="exam"> <span>Mock exam</span></label>
+          </div>
+
+          <div class="settings-row">
+            <label>
+              Questions
+              <input id="question-count" type="number" min="5" max="30" step="1" value="15">
+            </label>
+            <label>
+              <input id="include-scenarios" type="checkbox" checked>
+              Scenarios
+            </label>
+            <label>
+              <input id="adaptive-focus" type="checkbox">
+              Adaptive focus
+            </label>
+            <label>
+              <input id="show-eu-ai-act" type="checkbox">
+              EU AI Act refs
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="start-session" class="primary">Start session</button>
+            <button id="reset-progress" class="secondary">Reset</button>
+          </div>
+
+          <p id="session-status" class="small"></p>
+          <p id="timer" class="small"></p>
+
+          <div class="divider"></div>
+
+          <h3>Saved progress</h3>
+          <p id="history-summary" class="small"></p>
+
+        </section>
+
+        <section>
+          <article id="question-card" class="panel question-panel" hidden>
+            <div id="question-meta" class="meta"></div>
+            <div id="scenario-box" class="scenario" hidden></div>
+            <h2 id="question-text"></h2>
+            <form id="options-form"></form>
+            <div id="explanation" class="explanation" hidden></div>
+            <div class="footer-actions">
+              <button id="answer-button" type="button" class="primary">Check answer</button>
+              <button id="next-button" type="button" class="secondary" hidden>Next question</button>
+              <button id="finish-button" type="button" class="secondary" hidden>Finish session</button>
+            </div>
+          </article>
+
+          <article id="result-card" class="panel result-panel" hidden>
+            <h2 id="result-headline"></h2>
+            <p id="result-summary"></p>
+            <div id="result-breakdown"></div>
+            <h3>Weak areas to revisit</h3>
+            <ul id="weak-areas"></ul>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script src="question-bank.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
