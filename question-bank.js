@@ -5,98 +5,98 @@ window.EXAM_SIMULATOR_DATA = {
       label: 'Terms and definitions',
       clause: 'Clause 3',
       studied: true,
-      source: '01-ISO-42001/Clauses/Definitions.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-4',
       label: 'Context of the organization',
       clause: 'Clause 4',
       studied: true,
-      source: '01-ISO-42001/Clauses/Clause-04-Context.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-5',
       label: 'Leadership',
       clause: 'Clause 5',
       studied: true,
-      source: '01-ISO-42001/Clauses/Clause-05-Leadership.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'audit-concepts',
       label: 'Audit concepts and evidence',
       clause: 'Domains 3 and 5',
       studied: false,
-      source: '01-ISO-42001/Auditor/ISO_IEC 42001 Lead Auditor00b_42001LA_EN_Day2_V2.0_20241219.pptm.pdf'
+      source: 'Lead Auditor study notes'
     },
     {
       id: 'audit-preparation',
       label: 'Preparing the audit',
       clause: 'Domain 4',
       studied: false,
-      source: '01-ISO-42001/Auditor/ISO_IEC 42001 Lead Auditor00b_42001LA_EN_Day2_V2.0_20241219.pptm.pdf'
+      source: 'Lead Auditor study notes'
     },
     {
       id: 'audit-conduct',
       label: 'Conducting the audit',
       clause: 'Domain 5',
       studied: false,
-      source: '01-ISO-42001/Auditor/ISO_IEC 42001 Lead Auditor00c_42001LA_EN_Day3_V2.0_20241219.pptm.pdf'
+      source: 'Lead Auditor study notes'
     },
     {
       id: 'audit-closing',
       label: 'Closing the audit',
       clause: 'Domain 6',
       studied: false,
-      source: '01-ISO-42001/Auditor/ISO_IEC 42001 Lead Auditor00d_42001LA_EN_Day4_V2.0_20241219.pptm.pdf'
+      source: 'Lead Auditor study notes'
     },
     {
       id: 'audit-program',
       label: 'Managing the audit program',
       clause: 'Domain 7',
       studied: false,
-      source: '01-ISO-42001/Auditor/ISO_IEC 42001 Lead Auditor00d_42001LA_EN_Day4_V2.0_20241219.pptm.pdf'
+      source: 'Lead Auditor study notes'
     },
     {
       id: 'clause-6',
       label: 'Planning',
       clause: 'Clause 6',
       studied: false,
-      source: '01-ISO-42001/Clauses/Clause-06-Planning.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-7',
       label: 'Support',
       clause: 'Clause 7',
       studied: false,
-      source: '01-ISO-42001/Clauses/Clause-07-Support.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-8',
       label: 'Operation',
       clause: 'Clause 8',
       studied: false,
-      source: '01-ISO-42001/Clauses/Clause-08-Operation.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-9',
       label: 'Performance evaluation',
       clause: 'Clause 9',
       studied: false,
-      source: '01-ISO-42001/Clauses/Clause-09-Performance.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'clause-10',
       label: 'Improvement',
       clause: 'Clause 10',
       studied: false,
-      source: '01-ISO-42001/Clauses/Clause-10-Improvement.md'
+      source: 'ISO/IEC 42001 study notes'
     },
     {
       id: 'annex-a',
       label: 'Annex A controls',
       clause: 'Annex A',
       studied: false,
-      source: '01-ISO-42001/Clauses/Annex-A-Controls.md'
+      source: 'ISO/IEC 42001 study notes'
     }
   ],
   scenarios: [
@@ -3224,6 +3224,294 @@ window.EXAM_SIMULATOR_DATA = {
         C: 'ISO 42001 inherently requires consideration of societal, ethical, and legal risks for AI systems — an organization cannot document these away as irrelevant.',
         D: 'While competence may be a contributing factor, the primary gap is in the risk assessment process design (6.1.1), not in individual competence (7.2).'
       }
+    }
+  ],
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     Build Mode Exercises — "Learn by Building Artifacts"
+     Module 1: AI System Classification (Cl.3, Cl.4.3)
+     Module 3: AI Risk Assessment (Cl.6.1.2, Cl.6.1.3)
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  buildExercises: [
+
+    /* ─── Module 1: AI System Classification ─────────────────────────── */
+
+    {
+      id: 'build-classify-01',
+      module: 1,
+      moduleTitle: 'AI System Classification',
+      icon: '\uD83D\uDD0D',
+      title: 'Polish Bank — Software Portfolio Classification',
+      clauseRef: '3; 4.3',
+      narrative: 'You are the newly appointed AI Governance Officer at a mid-size Polish bank (500 employees, KNF-regulated). The CEO has asked you to inventory all software systems and classify which ones are "AI systems" under the EU AI Act definition (Art. 3(1)) and should fall within the AIMS scope per ISO 42001 Cl. 4.3. The bank uses 8 systems described below. For each, decide: AI system, Non-AI software, or Borderline (needs expert review).',
+      exerciseType: 'classification',
+      items: [
+        {
+          id: 'sys-1',
+          name: 'Monthly Excel Dashboard',
+          description: 'Summarizes loan portfolio metrics (total outstanding, delinquency rates, average LTV) using pivot tables and basic charts. No predictive features. Updated manually by the risk team.',
+          correctAnswer: 'not-ai',
+          explanation: 'Descriptive analytics and basic data processing. The Commission\u2019s AI definition guidance explicitly excludes standard spreadsheets without AI-enabled functions and descriptive analytics/dashboarding.'
+        },
+        {
+          id: 'sys-2',
+          name: 'ML Credit Scoring Engine',
+          description: 'Gradient-boosted model trained on 5 years of loan performance data. Ingests applicant features (income, employment, credit history) and outputs a risk score (0\u2013999) that determines loan approval thresholds. Retrained quarterly.',
+          correctAnswer: 'ai',
+          explanation: 'Classic AI system: machine-learning model that infers risk scores from input data, operates with autonomy in scoring, generates predictions that directly influence credit decisions. Falls squarely within Art. 3(1) and Annex III (credit scoring).'
+        },
+        {
+          id: 'sys-3',
+          name: 'RPA Invoice Processor',
+          description: 'UiPath bot that downloads invoices from email, reads fixed fields (invoice number, amount, date) from a standard template using OCR with template matching, and enters data into the ERP system. No ML components.',
+          correctAnswer: 'not-ai',
+          explanation: 'Pure rule-based automation executing fixed human-authored instructions. Template-based OCR without inference does not meet the AI definition. However, if ML-based document understanding were added, reclassification would be needed.'
+        },
+        {
+          id: 'sys-4',
+          name: 'Anti-Money Laundering (AML) Transaction Monitor',
+          description: 'Analyses transaction patterns using a combination of rule-based thresholds and an anomaly detection neural network. Flags suspicious transactions for human review. The neural network component was trained on historical SAR (Suspicious Activity Report) data.',
+          correctAnswer: 'ai',
+          explanation: 'The neural network anomaly detection component infers patterns from data and generates flags (recommendations) that influence compliance decisions. Even though rules co-exist, the ML component materially shapes outputs. The whole business use case should be governed as AI.'
+        },
+        {
+          id: 'sys-5',
+          name: 'Customer Chatbot (FAQ)',
+          description: 'LLM-powered chatbot deployed on the bank\u2019s website. Answers questions about products, branch hours, and account types. Uses retrieval-augmented generation (RAG) over the bank\u2019s knowledge base. Cannot access customer accounts or execute transactions.',
+          correctAnswer: 'ai',
+          explanation: 'LLM-based system that infers responses, generates content (natural language answers), and operates with autonomy. Clearly an AI system under Art. 3(1). Though it cannot access accounts, it still generates content that influences customer decisions.'
+        },
+        {
+          id: 'sys-6',
+          name: 'Loan Amortization Calculator',
+          description: 'Web tool where customers input loan amount, interest rate, and term. Outputs a deterministic amortization schedule using standard financial formulas (PMT, IPMT). No learning, no inference.',
+          correctAnswer: 'not-ai',
+          explanation: 'Deterministic calculation using mathematical formulas. No inference, no adaptiveness, no autonomy beyond computation. Classical software, not AI.'
+        },
+        {
+          id: 'sys-7',
+          name: 'Document Understanding for KYC',
+          description: 'ML-powered system that extracts customer identity data from varied document formats (ID cards, passports, utility bills). Uses computer vision and NLP to identify and validate fields even on previously unseen document layouts. Feeds data into the onboarding workflow.',
+          correctAnswer: 'ai',
+          explanation: 'ML models that infer field values from varied, unseen document layouts. Generates structured data (predictions/classifications) that materially shapes the KYC onboarding process. Clear AI system.'
+        },
+        {
+          id: 'sys-8',
+          name: 'Static Credit Scorecard (Legacy)',
+          description: 'Points-based scorecard developed 12 years ago by an external consultancy. Uses fixed weights for 8 variables (age, income bracket, employment type, etc.). No retraining, no adaptation. Manual override possible at branch level.',
+          correctAnswer: 'borderline',
+          explanation: 'Borderline case. Static, narrow scorecards with fixed human-authored weights can fall outside the AI definition (no inference, no adaptiveness). However, if the original weights were derived from statistical learning, some regulators may treat it as AI. Expert review recommended. Document the rationale either way.'
+        }
+      ]
+    },
+
+    {
+      id: 'build-classify-02',
+      module: 1,
+      moduleTitle: 'AI System Classification',
+      icon: '\uD83D\uDD0D',
+      title: 'Healthcare Provider \u2014 Clinical & Administrative Systems',
+      clauseRef: '3; 4.3; 4.4',
+      narrative: 'You are conducting an AIMS scope assessment for a Polish hospital group (3 locations, 1200 staff). The CIO has listed 6 systems that might be AI. Your task: classify each and decide what falls within AIMS scope. Remember: if a wider workflow contains an AI component that materially shapes outputs, classify the business use case as AI.',
+      exerciseType: 'classification',
+      items: [
+        {
+          id: 'med-1',
+          name: 'Radiology AI Screening Tool',
+          description: 'Third-party AI (CE-marked, MDR Class IIa medical device) that analyzes chest X-rays and flags potential pneumothorax, nodules, and fractures for radiologist review. Deployed 6 months ago. Vendor handles model updates.',
+          correctAnswer: 'ai',
+          explanation: 'Clear AI system: deep learning inference on medical images, generates predictions (flags) influencing clinical decisions. Also high-risk under EU AI Act Annex III (safety component of medical device). Both provider (vendor) and deployer (hospital) have obligations.'
+        },
+        {
+          id: 'med-2',
+          name: 'Electronic Health Record (EHR) System',
+          description: 'Standard EHR for patient records, prescriptions, lab results. Includes a drug interaction checker that uses a deterministic rules database (IF drug A AND drug B THEN alert). No ML components.',
+          correctAnswer: 'not-ai',
+          explanation: 'Rule-based system executing fixed, human-authored pharmacological rules. No inference, no learning. The drug interaction checker is classical software, not AI.'
+        },
+        {
+          id: 'med-3',
+          name: 'Patient Triage Prioritization',
+          description: 'Emergency department system that uses an ML model to predict patient acuity from intake data (vital signs, symptoms, medical history). Outputs a priority score (1\u20135) that determines waiting order. Nurses can override.',
+          correctAnswer: 'ai',
+          explanation: 'ML model inferring acuity predictions from patient data. Generates scores that directly influence care prioritization. Human override exists but the system operates with autonomy in initial scoring. High-risk AI under Annex III (medical device/safety component).'
+        },
+        {
+          id: 'med-4',
+          name: 'Staff Scheduling Optimizer',
+          description: 'Constraint-satisfaction algorithm that assigns nurses to shifts based on availability, qualifications, labor law limits (max hours), and ward demand forecasts. Uses historical admission patterns (statistical regression) to predict demand.',
+          correctAnswer: 'borderline',
+          explanation: 'Borderline. The constraint-satisfaction scheduling is classical optimization. However, the demand forecasting component uses statistical regression that infers future patterns. If the regression materially shapes the scheduling output, the system may fall within scope. Document the assessment and the materiality threshold.'
+        },
+        {
+          id: 'med-5',
+          name: 'Medical Transcription Service',
+          description: 'Cloud-based speech-to-text service that transcribes doctor dictations into structured clinical notes. Uses a large language model fine-tuned on medical vocabulary. Auto-fills ICD-10 codes based on transcribed content.',
+          correctAnswer: 'ai',
+          explanation: 'LLM-based inference generating text content and classification codes (ICD-10). Operates autonomously in transcription and coding. The auto-coded ICD-10 entries influence billing and clinical records \u2014 material impact on healthcare workflows.'
+        },
+        {
+          id: 'med-6',
+          name: 'HVAC Building Management System',
+          description: 'Controls heating, ventilation, and air conditioning across all 3 hospital buildings. Uses temperature sensors and a PID controller with seasonal setpoint schedules. No ML, no predictive maintenance.',
+          correctAnswer: 'not-ai',
+          explanation: 'Classical control system (PID controller) with fixed setpoints. No inference, no learning, no AI components. Out of AIMS scope.'
+        }
+      ]
+    },
+
+    /* ─── Module 3: AI Risk Assessment ───────────────────────────────── */
+
+    {
+      id: 'build-risk-01',
+      module: 3,
+      moduleTitle: 'AI Risk Assessment',
+      icon: '\u26A0\uFE0F',
+      title: 'Credit Scoring AI \u2014 Risk Register Construction',
+      clauseRef: '6.1.2; 6.1.3',
+      narrative: 'You are building a risk register for a Polish bank\u2019s ML-based credit scoring system (the one from Exercise 1, sys-2). The system processes 50,000 applications/month and its scores determine loan approval thresholds. Per ISO 42001 Cl. 6.1.2, you must identify risks, analyze likelihood and impact, and determine risk levels. For each risk below, assess: Likelihood (Low/Medium/High), Impact (Low/Medium/High), and Treatment (Accept/Mitigate/Transfer/Avoid).',
+      exerciseType: 'risk-assessment',
+      likelihoodScale: ['low', 'medium', 'high'],
+      impactScale: ['low', 'medium', 'high'],
+      treatmentOptions: ['accept', 'mitigate', 'transfer', 'avoid'],
+      items: [
+        {
+          id: 'risk-1',
+          name: 'Algorithmic Bias (Protected Groups)',
+          description: 'Model may produce systematically different approval rates for protected groups (gender, age, ethnicity) even without using these features directly, due to proxy variables in training data.',
+          correctLikelihood: 'high',
+          correctImpact: 'high',
+          correctTreatment: 'mitigate',
+          explanation: 'High likelihood because proxy bias is well-documented in credit scoring literature. High impact due to: (a) regulatory sanctions from KNF and UODO, (b) EU AI Act Art. 10 data governance requirements, (c) reputational damage, (d) harm to affected individuals. Must mitigate through bias testing, fairness metrics, and regular audits.'
+        },
+        {
+          id: 'risk-2',
+          name: 'Model Drift / Performance Degradation',
+          description: 'Economic conditions change (e.g., post-COVID recovery, interest rate shifts) causing the model\u2019s predictions to diverge from actual default patterns over time.',
+          correctLikelihood: 'high',
+          correctImpact: 'medium',
+          correctTreatment: 'mitigate',
+          explanation: 'High likelihood \u2014 economic cycles guarantee distribution shift. Medium impact because quarterly retraining limits exposure, but in the interim, misscored applications accumulate. Mitigate through: drift monitoring dashboards, statistical tests (PSI, KS), automatic retraining triggers, and fallback to conservative thresholds when drift exceeds limits.'
+        },
+        {
+          id: 'risk-3',
+          name: 'Lack of Explainability',
+          description: 'Gradient-boosted model produces scores without human-interpretable explanations. Applicants denied credit cannot understand why, violating their right to explanation.',
+          correctLikelihood: 'medium',
+          correctImpact: 'high',
+          correctTreatment: 'mitigate',
+          explanation: 'Medium likelihood \u2014 SHAP/LIME tools exist but may not be implemented. High impact: GDPR Art. 22 requires meaningful information about logic involved in automated decisions; EU AI Act Art. 13 requires transparency; UODO enforcement precedent exists. Mitigate through: SHAP value integration, plain-language explanation generation, human review channel for appeals.'
+        },
+        {
+          id: 'risk-4',
+          name: 'Training Data Quality Issues',
+          description: 'Historical loan data contains missing values, inconsistent coding, and potential label errors (e.g., loans defaulted due to bank\u2019s processing errors recorded as borrower defaults).',
+          correctLikelihood: 'medium',
+          correctImpact: 'high',
+          correctTreatment: 'mitigate',
+          explanation: 'Medium likelihood \u2014 data quality issues are common but discoverable with proper validation. High impact because garbage-in-garbage-out directly affects scoring accuracy and fairness. EU AI Act Art. 10 explicitly requires training data to be relevant, representative, and as free of errors as possible. Mitigate through: data quality framework (Annex A.7.4), data lineage documentation (A.7.5), validation pipelines, and human review of edge cases.'
+        },
+        {
+          id: 'risk-5',
+          name: 'Adversarial/Gaming Attacks',
+          description: 'Sophisticated applicants or fraud rings manipulate input features (e.g., temporary income inflation, synthetic identities) to obtain favorable scores.',
+          correctLikelihood: 'medium',
+          correctImpact: 'medium',
+          correctTreatment: 'mitigate',
+          explanation: 'Medium likelihood in a regulated banking environment with identity verification. Medium impact \u2014 individual fraud cases are costly but containable. Mitigate through: input validation, anomaly detection on application patterns, rate limiting, and fraud investigation processes.'
+        },
+        {
+          id: 'risk-6',
+          name: 'Vendor Lock-in / Third-Party Dependency',
+          description: 'The scoring model was built by an external ML consultancy. Source code and training pipeline are contractually shared, but the bank lacks internal ML expertise to maintain, retrain, or audit the model independently.',
+          correctLikelihood: 'medium',
+          correctImpact: 'medium',
+          correctTreatment: 'mitigate',
+          explanation: 'Medium likelihood \u2014 vendor relationships can change. Medium impact \u2014 business continuity risk if vendor exits. ISO 42001 Annex A.10 requires third-party management. Mitigate through: knowledge transfer plan, internal capability building, contractual escrow, and documented handover procedures.'
+        },
+        {
+          id: 'risk-7',
+          name: 'Privacy / GDPR Compliance Breach',
+          description: 'Model training and inference process personal data (income, employment, family status). Risk of processing data beyond stated purpose, inadequate legal basis, or insufficient data minimization.',
+          correctLikelihood: 'low',
+          correctImpact: 'high',
+          correctTreatment: 'mitigate',
+          explanation: 'Low likelihood if DPIA was conducted and privacy framework exists. High impact: UODO fines (up to 4% turnover), KNF regulatory action, class action risk. Mitigate through: DPIA alignment with AI risk assessment, data minimization review, purpose limitation enforcement, consent/legitimate interest documentation.'
+        },
+        {
+          id: 'risk-8',
+          name: 'System Availability / Operational Failure',
+          description: 'Scoring engine downtime during peak application periods (month-end, promotional campaigns) causing application processing delays and potential revenue loss.',
+          correctLikelihood: 'low',
+          correctImpact: 'medium',
+          correctTreatment: 'mitigate',
+          explanation: 'Low likelihood with proper infrastructure (redundancy, monitoring). Medium impact \u2014 temporary delays, but manual fallback scoring is possible. Mitigate through: SLA with infrastructure team, failover architecture, manual scoring fallback procedure, and incident response plan (Annex A.8.4).'
+        }
+      ]
+    },
+
+    {
+      id: 'build-risk-02',
+      module: 3,
+      moduleTitle: 'AI Risk Assessment',
+      icon: '\u26A0\uFE0F',
+      title: 'Hospital Radiology AI \u2014 Impact Assessment',
+      clauseRef: '6.1.4; 8.4',
+      narrative: 'You are conducting an AI system impact assessment (ISO 42001 Cl. 6.1.4) for the hospital\u2019s radiology screening AI (from Exercise 2, med-1). This assessment must cover consequences for individuals, groups, and society \u2014 broader than a GDPR DPIA. For each impact dimension, rate the severity (Low/Medium/High) and whether existing controls are adequate (Yes/Partial/No).',
+      exerciseType: 'impact-assessment',
+      severityScale: ['low', 'medium', 'high'],
+      controlAdequacy: ['yes', 'partial', 'no'],
+      items: [
+        {
+          id: 'impact-1',
+          name: 'Patient Safety (False Negatives)',
+          description: 'AI fails to flag a genuine pathology (e.g., early-stage lung nodule), leading the radiologist to potentially miss it in a high-volume workflow.',
+          correctSeverity: 'high',
+          correctAdequacy: 'partial',
+          explanation: 'High severity: missed pathology can lead to delayed treatment and adverse patient outcomes. Controls are partial: radiologist review exists (human oversight per A.9), but in high-volume settings, over-reliance on AI \u201cclear\u201d flags is documented. Need: mandatory double-read protocol for AI-negative cases in high-risk categories, performance monitoring with sensitivity thresholds.'
+        },
+        {
+          id: 'impact-2',
+          name: 'Patient Safety (False Positives)',
+          description: 'AI flags benign findings as suspicious, leading to unnecessary follow-up procedures (CT scans, biopsies) with associated patient anxiety and healthcare costs.',
+          correctSeverity: 'medium',
+          correctAdequacy: 'partial',
+          explanation: 'Medium severity: unnecessary procedures cause anxiety and cost but are typically caught by radiologist review. Partial adequacy: radiologist can dismiss false positives, but workload increases may lead to alert fatigue. Need: specificity monitoring, false positive rate tracking, regular calibration reviews.'
+        },
+        {
+          id: 'impact-3',
+          name: 'Equity / Demographic Bias',
+          description: 'AI was trained primarily on data from Western European populations. Performance may differ for patients of different ethnic backgrounds, body types, or age groups not well-represented in training data.',
+          correctSeverity: 'high',
+          correctAdequacy: 'no',
+          explanation: 'High severity: systematic underperformance for specific demographic groups creates healthcare inequality. No adequate controls: the hospital has not requested demographic performance breakdowns from the vendor, and the vendor\u2019s CE marking does not guarantee equal performance across all subpopulations. Need: request vendor fairness audit, track performance by patient demographics, escalation protocol for detected disparities.'
+        },
+        {
+          id: 'impact-4',
+          name: 'Radiologist Skill Degradation',
+          description: 'Long-term reliance on AI screening may reduce radiologists\u2019 independent diagnostic skills, creating systemic vulnerability if the AI system becomes unavailable.',
+          correctSeverity: 'medium',
+          correctAdequacy: 'no',
+          explanation: 'Medium severity: deskilling is a gradual, long-term risk. No controls in place: no mandatory independent reading sessions, no competence maintenance program. Need: periodic AI-free reading exercises, competence assessment, documented human oversight maintenance plan (aligns with Annex A.9 and EU AI Act Art. 14 human oversight requirements).'
+        },
+        {
+          id: 'impact-5',
+          name: 'Data Privacy (Patient Imaging Data)',
+          description: 'Chest X-ray images processed by the AI contain patient identifiers or can be re-identified. Data may be transmitted to vendor for model improvement.',
+          correctSeverity: 'medium',
+          correctAdequacy: 'partial',
+          explanation: 'Medium severity: imaging data is sensitive health data under GDPR Art. 9. Partial adequacy: DPIA was conducted pre-deployment, pseudonymization exists, but vendor data processing agreement does not clearly address model retraining on hospital data. Need: update DPA to cover retraining, implement de-identification pipeline, audit vendor data handling practices.'
+        },
+        {
+          id: 'impact-6',
+          name: 'Transparency to Patients',
+          description: 'Patients are not informed that AI was used in their radiological screening. No mechanism exists for patients to request human-only reading.',
+          correctSeverity: 'medium',
+          correctAdequacy: 'no',
+          explanation: 'Medium severity: transparency requirements under EU AI Act Art. 13 (deployers must inform natural persons), GDPR Art. 13/14 (information about automated processing). No controls: patient consent forms and information leaflets do not mention AI. Need: update patient information materials, create opt-out or human-review-request mechanism, staff training on AI transparency obligations.'
+        }
+      ]
     }
   ]
 };

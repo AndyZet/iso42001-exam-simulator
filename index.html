@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ISO/IEC 42001 Exam Simulator</title>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,7 +22,12 @@
         </p>
       </header>
 
-      <div class="layout">
+      <nav class="tab-bar" id="tab-bar">
+        <button class="tab active" data-tab="quiz">Quiz Mode</button>
+        <button class="tab" data-tab="build">Build Mode</button>
+      </nav>
+
+      <div class="layout" id="quiz-layout">
         <section class="panel sidebar-panel">
           <h2>Session setup</h2>
           <div id="topic-list" class="topic-list"></div>
@@ -87,6 +93,35 @@
             <div id="result-breakdown"></div>
             <h3>Weak areas to revisit</h3>
             <ul id="weak-areas"></ul>
+          </article>
+        </section>
+      </div>
+
+      <div class="build-layout" id="build-layout" hidden>
+        <section class="panel sidebar-panel">
+          <h2>Build exercises</h2>
+          <div id="build-exercise-list" class="exercise-list"></div>
+          <div class="divider"></div>
+          <h3>Build progress</h3>
+          <p id="build-progress-summary" class="small">No exercises completed yet.</p>
+        </section>
+
+        <section>
+          <article id="build-card" class="panel question-panel" hidden>
+            <div id="build-meta" class="meta"></div>
+            <div id="build-narrative" class="scenario"></div>
+            <h2 id="build-title"></h2>
+            <div id="build-items"></div>
+            <div class="footer-actions">
+              <button id="build-submit" type="button" class="primary">Check assessment</button>
+              <button id="build-reset" type="button" class="secondary" hidden>Try again</button>
+            </div>
+          </article>
+
+          <article id="build-result" class="panel result-panel" hidden>
+            <h2 id="build-result-headline"></h2>
+            <p id="build-result-summary"></p>
+            <div id="build-result-breakdown"></div>
           </article>
         </section>
       </div>

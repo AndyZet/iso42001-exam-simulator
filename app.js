@@ -839,4 +839,380 @@
       position: blockQuestions.findIndex((item) => item.id === questionId) + 1
     };
   }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     Build Mode — "Learn by Building Artifacts"
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  const buildStorageKey = 'iso42001BuildModeProgress';
+  const buildExercises = data.buildExercises || [];
+
+  const buildState = {
+    currentExercise: null,
+    submitted: false,
+    progress: loadBuildProgress()
+  };
+
+  const buildElements = {
+    tabBar: document.getElementById('tab-bar'),
+    quizLayout: document.getElementById('quiz-layout'),
+    buildLayout: document.getElementById('build-layout'),
+    exerciseList: document.getElementById('build-exercise-list'),
+    progressSummary: document.getElementById('build-progress-summary'),
+    card: document.getElementById('build-card'),
+    meta: document.getElementById('build-meta'),
+    narrative: document.getElementById('build-narrative'),
+    title: document.getElementById('build-title'),
+    items: document.getElementById('build-items'),
+    submitButton: document.getElementById('build-submit'),
+    resetButton: document.getElementById('build-reset'),
+    resultCard: document.getElementById('build-result'),
+    resultHeadline: document.getElementById('build-result-headline'),
+    resultSummary: document.getElementById('build-result-summary'),
+    resultBreakdown: document.getElementById('build-result-breakdown')
+  };
+
+  initBuildMode();
+
+  function initBuildMode() {
+    if (!buildExercises.length) { return; }
+    renderBuildExerciseList();
+    renderBuildProgress();
+    bindBuildEvents();
+  }
+
+  function loadBuildProgress() {
+    try {
+      const raw = localStorage.getItem(buildStorageKey);
+      if (!raw) { return { exerciseResults: {} }; }
+      return JSON.parse(raw);
+    } catch (e) {
+      return { exerciseResults: {} };
+    }
+  }
+
+  function saveBuildProgress() {
+    localStorage.setItem(buildStorageKey, JSON.stringify(buildState.progress));
+  }
+
+  function bindBuildEvents() {
+    if (buildElements.tabBar) {
+      buildElements.tabBar.querySelectorAll('.tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          switchTab(tab.dataset.tab);
+        });
+      });
+    }
+    if (buildElements.submitButton) {
+      buildElements.submitButton.addEventListener('click', submitBuildExercise);
+    }
+    if (buildElements.resetButton) {
+      buildElements.resetButton.addEventListener('click', resetBuildExercise);
+    }
+  }
+
+  function switchTab(tabName) {
+    buildElements.tabBar.querySelectorAll('.tab').forEach(function (tab) {
+      tab.classList.toggle('active', tab.dataset.tab === tabName);
+    });
+    buildElements.quizLayout.hidden = tabName !== 'quiz';
+    buildElements.buildLayout.hidden = tabName !== 'build';
+
+    if (state.mode === 'exam' && state.examEndsAt) {
+      if (tabName === 'build' && state.timerId) {
+        state.pausedRemainingMs = Math.max(0, state.examEndsAt - Date.now());
+        stopTimer();
+        elements.timer.textContent = 'Timer paused';
+      } else if (tabName === 'quiz' && state.pausedRemainingMs > 0) {
+        state.examEndsAt = Date.now() + state.pausedRemainingMs;
+        state.pausedRemainingMs = 0;
+        tickTimer();
+        state.timerId = window.setInterval(tickTimer, 1000);
+      }
+    }
+  }
+
+  function renderBuildExerciseList() {
+    buildElements.exerciseList.innerHTML = '';
+    buildExercises.forEach(function (exercise) {
+      var completed = buildState.progress.exerciseResults[exercise.id];
+      var btn = document.createElement('button');
+      btn.className = 'exercise-pill' + (completed ? ' completed' : '');
+      btn.innerHTML =
+        '<span class="exercise-icon">' + exercise.icon + '</span>' +
+        '<span class="exercise-info">' +
+          '<span class="exercise-label">' + escapeHtml(exercise.title) + '</span>' +
+          '<span class="exercise-module">Module ' + exercise.module + ' \u2014 ' + escapeHtml(exercise.moduleTitle) + '</span>' +
+        '</span>' +
+        (completed ? '<span class="exercise-score">' + completed.score + '%</span>' : '');
+      btn.addEventListener('click', function () {
+        startBuildExercise(exercise);
+      });
+      buildElements.exerciseList.appendChild(btn);
+    });
+  }
+
+  function renderBuildProgress() {
+    var completedCount = Object.keys(buildState.progress.exerciseResults).length;
+    var totalCount = buildExercises.length;
+    if (!completedCount) {
+      buildElements.progressSummary.textContent = 'No exercises completed yet. Pick one to start building artifacts.';
+      return;
+    }
+    var totalScore = 0;
+    Object.keys(buildState.progress.exerciseResults).forEach(function (key) {
+      totalScore += buildState.progress.exerciseResults[key].score;
+    });
+    var avgScore = Math.round(totalScore / completedCount);
+    buildElements.progressSummary.textContent =
+      'Completed: ' + completedCount + '/' + totalCount +
+      ' | Average score: ' + avgScore + '%';
+  }
+
+  function startBuildExercise(exercise) {
+    buildState.currentExercise = exercise;
+    buildState.submitted = false;
+    buildElements.resultCard.hidden = true;
+    buildElements.card.hidden = false;
+    buildElements.submitButton.hidden = false;
+    buildElements.resetButton.hidden = true;
+
+    buildElements.meta.textContent =
+      'Module ' + exercise.module + ' | ' + exercise.clauseRef + ' | ' + exercise.exerciseType.replace(/-/g, ' ');
+    buildElements.narrative.innerHTML = escapeHtml(exercise.narrative);
+    buildElements.title.textContent = exercise.icon + ' ' + exercise.title;
+
+    if (exercise.exerciseType === 'classification') {
+      renderClassificationItems(exercise);
+    } else if (exercise.exerciseType === 'risk-assessment') {
+      renderRiskAssessmentItems(exercise);
+    } else if (exercise.exerciseType === 'impact-assessment') {
+      renderImpactAssessmentItems(exercise);
+    }
+  }
+
+  function renderClassificationItems(exercise) {
+    buildElements.items.innerHTML = '';
+    exercise.items.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'build-item-card';
+      card.dataset.itemId = item.id;
+      card.innerHTML =
+        '<div class="build-item-header">' +
+          '<strong>' + escapeHtml(item.name) + '</strong>' +
+        '</div>' +
+        '<p class="build-item-desc">' + escapeHtml(item.description) + '</p>' +
+        '<div class="build-item-options">' +
+          '<label class="build-option"><input type="radio" name="classify-' + item.id + '" value="ai"><span>AI System</span></label>' +
+          '<label class="build-option"><input type="radio" name="classify-' + item.id + '" value="not-ai"><span>Not AI</span></label>' +
+          '<label class="build-option"><input type="radio" name="classify-' + item.id + '" value="borderline"><span>Borderline</span></label>' +
+        '</div>' +
+        '<div class="build-item-feedback" hidden></div>';
+      buildElements.items.appendChild(card);
+    });
+  }
+
+  function renderRiskAssessmentItems(exercise) {
+    buildElements.items.innerHTML = '';
+    exercise.items.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'build-item-card';
+      card.dataset.itemId = item.id;
+
+      var likelihoodOpts = exercise.likelihoodScale.map(function (val) {
+        return '<label class="build-option"><input type="radio" name="likelihood-' + item.id + '" value="' + val + '"><span>' + capitalize(val) + '</span></label>';
+      }).join('');
+      var impactOpts = exercise.impactScale.map(function (val) {
+        return '<label class="build-option"><input type="radio" name="impact-' + item.id + '" value="' + val + '"><span>' + capitalize(val) + '</span></label>';
+      }).join('');
+      var treatmentOpts = exercise.treatmentOptions.map(function (val) {
+        return '<label class="build-option"><input type="radio" name="treatment-' + item.id + '" value="' + val + '"><span>' + capitalize(val) + '</span></label>';
+      }).join('');
+
+      card.innerHTML =
+        '<div class="build-item-header">' +
+          '<strong>' + escapeHtml(item.name) + '</strong>' +
+        '</div>' +
+        '<p class="build-item-desc">' + escapeHtml(item.description) + '</p>' +
+        '<div class="build-risk-grid">' +
+          '<div class="build-risk-dimension"><span class="build-risk-label">Likelihood</span><div class="build-item-options">' + likelihoodOpts + '</div></div>' +
+          '<div class="build-risk-dimension"><span class="build-risk-label">Impact</span><div class="build-item-options">' + impactOpts + '</div></div>' +
+          '<div class="build-risk-dimension"><span class="build-risk-label">Treatment</span><div class="build-item-options">' + treatmentOpts + '</div></div>' +
+        '</div>' +
+        '<div class="build-item-feedback" hidden></div>';
+      buildElements.items.appendChild(card);
+    });
+  }
+
+  function renderImpactAssessmentItems(exercise) {
+    buildElements.items.innerHTML = '';
+    exercise.items.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'build-item-card';
+      card.dataset.itemId = item.id;
+
+      var severityOpts = exercise.severityScale.map(function (val) {
+        return '<label class="build-option"><input type="radio" name="severity-' + item.id + '" value="' + val + '"><span>' + capitalize(val) + '</span></label>';
+      }).join('');
+      var adequacyOpts = exercise.controlAdequacy.map(function (val) {
+        return '<label class="build-option"><input type="radio" name="adequacy-' + item.id + '" value="' + val + '"><span>' + capitalize(val) + '</span></label>';
+      }).join('');
+
+      card.innerHTML =
+        '<div class="build-item-header">' +
+          '<strong>' + escapeHtml(item.name) + '</strong>' +
+        '</div>' +
+        '<p class="build-item-desc">' + escapeHtml(item.description) + '</p>' +
+        '<div class="build-risk-grid">' +
+          '<div class="build-risk-dimension"><span class="build-risk-label">Severity</span><div class="build-item-options">' + severityOpts + '</div></div>' +
+          '<div class="build-risk-dimension"><span class="build-risk-label">Controls adequate?</span><div class="build-item-options">' + adequacyOpts + '</div></div>' +
+        '</div>' +
+        '<div class="build-item-feedback" hidden></div>';
+      buildElements.items.appendChild(card);
+    });
+  }
+
+  function countUnansweredItems(exercise) {
+    var count = 0;
+    exercise.items.forEach(function (item) {
+      if (exercise.exerciseType === 'classification') {
+        if (!getRadioValue('classify-' + item.id)) { count += 1; }
+      } else if (exercise.exerciseType === 'risk-assessment') {
+        if (!getRadioValue('likelihood-' + item.id) || !getRadioValue('impact-' + item.id) || !getRadioValue('treatment-' + item.id)) { count += 1; }
+      } else if (exercise.exerciseType === 'impact-assessment') {
+        if (!getRadioValue('severity-' + item.id) || !getRadioValue('adequacy-' + item.id)) { count += 1; }
+      }
+    });
+    return count;
+  }
+
+  function submitBuildExercise() {
+    var exercise = buildState.currentExercise;
+    if (!exercise || buildState.submitted) { return; }
+
+    var unanswered = countUnansweredItems(exercise);
+    if (unanswered > 0) {
+      alert('Please complete all ' + exercise.items.length + ' items before submitting. ' + unanswered + ' remaining.');
+      return;
+    }
+
+    var totalItems = exercise.items.length;
+    var correctCount = 0;
+    var partialCount = 0;
+
+    exercise.items.forEach(function (item) {
+      var card = buildElements.items.querySelector('[data-item-id="' + item.id + '"]');
+      var feedback = card.querySelector('.build-item-feedback');
+      var result = evaluateItem(exercise, item);
+
+      correctCount += result.fullCorrect ? 1 : 0;
+      partialCount += result.partialCorrect && !result.fullCorrect ? 1 : 0;
+
+      feedback.hidden = false;
+      feedback.className = 'build-item-feedback ' + (result.fullCorrect ? 'feedback-correct' : result.partialCorrect ? 'feedback-partial' : 'feedback-incorrect');
+      feedback.innerHTML =
+        '<div class="feedback-badge">' + (result.fullCorrect ? '\u2713 Correct' : result.partialCorrect ? '\u25CB Partially correct' : '\u2717 Incorrect') + '</div>' +
+        '<div class="feedback-detail">' + result.detailHtml + '</div>' +
+        '<div class="feedback-explanation">' + escapeHtml(item.explanation) + '</div>';
+
+      card.classList.add(result.fullCorrect ? 'item-correct' : result.partialCorrect ? 'item-partial' : 'item-incorrect');
+    });
+
+    var score = Math.round(((correctCount + partialCount * 0.5) / totalItems) * 100);
+    buildState.submitted = true;
+    buildElements.submitButton.hidden = true;
+    buildElements.resetButton.hidden = false;
+
+    buildState.progress.exerciseResults[exercise.id] = {
+      completedAt: new Date().toISOString(),
+      score: score,
+      correct: correctCount,
+      partial: partialCount,
+      total: totalItems
+    };
+    saveBuildProgress();
+    renderBuildExerciseList();
+    renderBuildProgress();
+
+    buildElements.resultCard.hidden = false;
+    buildElements.resultHeadline.textContent = score >= 70 ? 'Strong assessment' : 'Review the feedback below';
+    buildElements.resultSummary.textContent =
+      'Score: ' + score + '% | Correct: ' + correctCount + '/' + totalItems +
+      (partialCount ? ' | Partial: ' + partialCount : '');
+    buildElements.resultBreakdown.innerHTML =
+      '<p class="small">Scroll through the items above to see detailed feedback and explanations for each assessment.</p>';
+  }
+
+  function evaluateItem(exercise, item) {
+    if (exercise.exerciseType === 'classification') {
+      var selected = getRadioValue('classify-' + item.id);
+      var correct = selected === item.correctAnswer;
+      return {
+        fullCorrect: correct,
+        partialCorrect: false,
+        detailHtml: 'Your answer: <strong>' + capitalize(selected || 'none') + '</strong> | Correct: <strong>' + capitalize(item.correctAnswer) + '</strong>'
+      };
+    }
+
+    if (exercise.exerciseType === 'risk-assessment') {
+      var lik = getRadioValue('likelihood-' + item.id);
+      var imp = getRadioValue('impact-' + item.id);
+      var trt = getRadioValue('treatment-' + item.id);
+      var likOk = lik === item.correctLikelihood;
+      var impOk = imp === item.correctImpact;
+      var trtOk = trt === item.correctTreatment;
+      var allOk = likOk && impOk && trtOk;
+      var anyOk = likOk || impOk || trtOk;
+      return {
+        fullCorrect: allOk,
+        partialCorrect: anyOk,
+        detailHtml:
+          'Likelihood: ' + formatMatch(lik, item.correctLikelihood) +
+          ' | Impact: ' + formatMatch(imp, item.correctImpact) +
+          ' | Treatment: ' + formatMatch(trt, item.correctTreatment)
+      };
+    }
+
+    if (exercise.exerciseType === 'impact-assessment') {
+      var sev = getRadioValue('severity-' + item.id);
+      var adeq = getRadioValue('adequacy-' + item.id);
+      var sevOk = sev === item.correctSeverity;
+      var adeqOk = adeq === item.correctAdequacy;
+      var bothOk = sevOk && adeqOk;
+      return {
+        fullCorrect: bothOk,
+        partialCorrect: sevOk || adeqOk,
+        detailHtml:
+          'Severity: ' + formatMatch(sev, item.correctSeverity) +
+          ' | Controls adequate: ' + formatMatch(adeq, item.correctAdequacy)
+      };
+    }
+
+    return { fullCorrect: false, partialCorrect: false, detailHtml: '' };
+  }
+
+  function resetBuildExercise() {
+    if (buildState.currentExercise) {
+      startBuildExercise(buildState.currentExercise);
+    }
+  }
+
+  function getRadioValue(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function formatMatch(userVal, correctVal) {
+    var match = userVal === correctVal;
+    var userDisplay = escapeHtml(capitalize(userVal || 'not answered'));
+    var correctDisplay = escapeHtml(capitalize(correctVal));
+    return '<strong class="' + (match ? 'match-correct' : 'match-incorrect') + '">' +
+      userDisplay + '</strong>' +
+      (match ? '' : ' (correct: ' + correctDisplay + ')');
+  }
+
+  function capitalize(str) {
+    if (!str) { return ''; }
+    return str.charAt(0).toUpperCase() + str.slice(1).replace(/-/g, ' ');
+  }
 })();
