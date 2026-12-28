@@ -758,12 +758,10 @@ ul li strong {
   from {
     opacity: 0;
     transform: translateY(12px);
-    max-height: 0;
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    max-height: 600px;
   }
 }
 
